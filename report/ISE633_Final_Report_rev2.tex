@@ -1,0 +1,217 @@
+\documentclass[9pt, letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=0.52in, bottom=0.52in, left=0.58in, right=0.58in]{geometry}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black]{hyperref}
+
+\fontsize{9pt}{10.5pt}\selectfont
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\captionsetup{font=footnotesize, labelfont=bf, skip=3pt}
+
+\begin{document}
+
+\begin{center}
+    {\large\textbf{Optimizing the State Estimation System for a Skydio X2 UAV with a Monocular Camera}}\\[3pt]
+    {\small Ayush Saha \quad Shengjun Sun \quad|\quad ISE 633 (Fall 2026) \quad|\quad 12/02/2026}
+\end{center}
+\vspace{-4pt}
+
+\begin{abstract}
+\vspace{-4pt}
+The 8-Point Algorithm is a standard technique for recovering camera pose from a monocular RGB stream in modern robotic SLAM pipelines. Its primary computational bottleneck is solving a homogeneous constrained least-squares subproblem---equivalent to Rayleigh quotient minimization ($\min_{f \neq 0} \frac{f^\top A^\top A f}{f^\top f}$)---conventionally reformulated as $\min_{\|f\|_2 = 1} \|Af\|_2^2$ and solved via Singular Value Decomposition (SVD). Because this objective appears broadly across computer vision, we benchmark SVD against a Karush--Kuhn--Tucker (KKT)-based minimum eigensolver and Preconditioned Projected Gradient Descent (PGD) in runtime, auxiliary memory, and accuracy across both synthetic matrices of varying dimensions and real $n \times 9$ matrices from a Skydio X2 drone flying through a simulated indoor environment. Our results show that KKT achieves the best runtime on tall matrices (including the 8-Point regime), PGD is fastest on large square matrices (though without guaranteed global convergence), and SVD performs best on wide matrices.
+\end{abstract}
+\vspace{-4pt}
+
+\section{Introduction}
+
+Autonomous UAV state estimation on resource-constrained hardware requires lightweight sensing. While GPS degrades in GPS-denied settings and inertial sensors accumulate drift, monocular RGB cameras offer a low-cost modality enabling both pose estimation and 3D scene reconstruction in visual odometry (VO)~\cite{ref1} and SLAM~\cite{ref2,ref3}. A classical method for two-view relative pose recovery is the 8-Point Algorithm~\cite{ref4,ref5}. Given $n \ge 8$ optical-flow keypoint correspondences across consecutive frames, each pair imposes a linear epipolar constraint that stacks into $Af \approx 0$ ($A \in \mathbb{R}^{n \times 9}$, $f \in \mathbb{R}^9$). Accounting for measurement noise yields the constrained least-squares (Rayleigh quotient) problem:
+\begin{equation}
+\min_{f \in \mathbb{R}^9} \|Af\|_2^2 \;\;\text{s.t.}\;\; \|f\|_2 = 1 \quad\Longleftrightarrow\quad \min_{f \neq 0} \frac{f^\top A^\top A f}{f^\top f} = \lambda_{\min}(A^\top A).
+\end{equation}
+
+Because onboard UAV perception operates under strict latency and memory budgets, we compare three solvers across varying matrix dimensions $A \in \mathbb{R}^{n \times m}$ and test their performance against the theoretical complexity bounds summarized in Table~\ref{tab:complexity}:
+\begin{itemize}[nosep, leftmargin=1.3em]
+    \item \textbf{SVD:} Baseline factoring $A = U \Sigma V^\top$ directly; numerically reliable, but incurs $O(nm)$ factor storage on tall matrices.
+    \item \textbf{KKT:} Converts the problem via KKT conditions into a smaller symmetric eigenproblem on $A^\top A$, cutting memory to $O(m^2)$.
+    \item \textbf{Preconditioned PGD:} Iteratively updates and projects a unit-norm iterate on the sphere using curvature scaling and momentum, offering lightweight steps without guaranteeing global optimality.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Theoretical Time and Auxiliary Memory Complexity ($A \in \mathbb{R}^{n \times m}$, $T$ = PGD iterations; excluding input $A$)}
+\label{tab:complexity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Solver & General Time & Tall ($n \gg m$) Time & Wide ($m \gg n$) Time & Memory (General / Tall or Wide) & Optimality \\
+\midrule
+\textbf{SVD} & $O(nm \min(n, m))$ & $O(nm^2)$ & $O(n^2 m)$ & $O((n+m)\min(n,m))$ / $O(nm)$ & Global \\
+\textbf{KKT} & $O(nm^2 + m^3)$ & $O(nm^2)$ & $O(m^3)$ & $O(m^2)$ / $O(m^2)$ & Global \\
+\textbf{Preconditioned PGD} & $O(nm^2 + m^3 + Tm^2)$ & $O(nm^2 + Tm^2)$ & $O(m^3 + Tm^2)$ & $O(m^2)$ / $O(m^2)$ & Stationary \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Experimental Setup}
+
+We evaluate \textbf{SVD}, \textbf{KKT}, and \textbf{Preconditioned PGD} on per-solve runtime, peak additional traced memory (excluding $A$), and solution accuracy across three regimes, comparing empirical scaling against Table~\ref{tab:complexity}:
+\begin{itemize}[nosep, leftmargin=1.3em]
+    \item \textbf{(a) General Random Matrices ($1 \times 1$ to $1\text{K} \times 1\text{K}$):} Tall, square, and wide matrices across 81 shapes with entries sampled uniformly from $(-480/2, 480/2)$ to establish broad baseline scaling.
+    \item \textbf{(b) 8-Point--Shaped Random Matrices ($8 \times 9$ to $1\text{K} \times 9$):} 993 sampled matrices (one per row count from 8 to 1,000) with entries sampled as in~(a), additionally measuring objective discrepancy vs.\ SVD and PGD convergence.
+    \item \textbf{(c) Simulated Live UAV Video ($1 \times 9$ to $160 \times 9$):} Matrices $A$ from optical-flow correspondences across two 1-minute, 30~FPS ($640 \times 480$) onboard front-facing RGB-D sequences from a MuJoCo-simulated Skydio X2 UAV (6 runs/solver; separate runtime/memory replays), additionally evaluating trajectory accuracy (ATE RMSE, translational/rotational RPE RMSE, and motion-update success rate).
+\end{itemize}
+
+\section{Methods}
+
+\subsection{8-Point Algorithm}
+For experiment~(c), sparse keypoints are tracked between consecutive frames~\cite{ref4,ref5}. Each matched pixel pair $(\mathbf{x}_{1,i}, \mathbf{x}_{2,i})$ satisfies the epipolar constraint $\mathbf{x}_{2,i}^\top F \mathbf{x}_{1,i} = 0$, stacking into $Af \approx 0$ where $A \in \mathbb{R}^{n \times 9}$ and $f = \operatorname{vec}(F^\top) \in \mathbb{R}^9$. We solve $f^* = \min_{\|f\|_2 = 1} \|Af\|_2^2$, reshape $f^*$ into $F$, and decompose $F$ to recover relative camera translation $\Delta t$ and rotation $\Delta R$.
+
+\subsection{Fundamental Matrix Solvers}
+Each solver addresses $\min_{\|f\|_2 = 1} \|Af\|_2^2$ for $A \in \mathbb{R}^{n \times m}$ ($m = 9$ in the 8-Point Algorithm, allowing $n \ge 1$):
+\begin{itemize}[nosep, leftmargin=1.3em]
+    \item \textbf{1. Singular Value Decomposition (SVD):} Factors $A = U\Sigma V^\top$ directly; since $\|Af\|_2^2 = \|\Sigma V^\top f\|_2^2$, the global minimizer $f^*$ is the right singular vector for the smallest singular value (last column of $V$; full $V^\top$ used at $8 \times 9$).
+    \item \textbf{2. KKT-Based Minimum Eigensolver (KKT):} Forms the Lagrangian $L(f,\lambda) = f^\top A^\top A f - \lambda(f^\top f - 1)$. Setting $\nabla_f L = 0$ gives $A^\top A f = \lambda f$ with $\|f\|_2 = 1$, where $\|Af\|_2^2 = \lambda$. By the Rayleigh--Ritz theorem, choosing a unit eigenvector for $\lambda_{\min}(A^\top A)$ guarantees the global minimum.
+    \item \textbf{3. Preconditioned Accelerated PGD:} Initializes a random unit vector $f_0$ and precomputes a single Cholesky factor $LL^\top = \frac{A^\top A}{\|A^\top A\|_F} + 10^{-6}I$~\cite{ref6}. Each iteration checks the normalized stationarity residual $\frac{\|A^\top A f_k - \|Af_k\|_2^2 f_k\|_2}{\|A^\top A\|_F} \le 10^{-10}$ (up to 256 iterations). Otherwise, momentum forms a normalized look-ahead point $y$, the tangent gradient $g = \frac{A^\top A y - \|Ay\|_2^2 y}{\|A^\top A\|_F}$ is preconditioned via $LL^\top q = -g$ and projected orthogonally to $y$ to obtain unit tangent direction $d = \frac{q - y(y^\top q)}{\|q - y(y^\top q)\|_2}$, and an analytic step minimizes $\|Af(\theta)\|_2^2$ along the unit circle $f(\theta) = \cos(\theta)y + \sin(\theta)d$~\cite{ref7}. If the trial objective exceeds $\|Af_k\|_2^2$, momentum is restarted from $y = f_k$~\cite{ref8}.
+\end{itemize}
+
+\section{Results and Discussion}
+
+\subsection{(a) Experiments using randomly sampled $A$ matrices of sizes ($1 \times 1$) to ($1\text{K} \times 1\text{K}$)}
+We evaluated SVD, KKT, and PGD across 81 matrix shapes. Unlike Experiments~(b) and~(c) (early stopping capped at 256 iterations), Experiment~(a) disabled early stopping and ran PGD for a fixed $T=300$ iterations to isolate scaling behavior. Figures~\ref{fig:runtime} and~\ref{fig:memory} show measured runtime and peak traced auxiliary memory alongside parametrically fitted theoretical memory bounds (dashed curves).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{runtime.png}
+    \caption{Runtime across tall, wide, and square $A$ matrices.}
+    \label{fig:runtime}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{memory.png}
+    \caption{Auxiliary memory across tall, wide, and square $A$ matrices.}
+    \label{fig:memory}
+\end{minipage}
+\end{figure}
+\vspace{-4pt}
+
+\noindent
+\begin{minipage}[t]{0.59\textwidth}
+\vspace{0pt}
+Figures~\ref{fig:runtime}--\ref{fig:dominance} show that SVD achieves the best runtime and memory on wide matrices ($m \gg n$). For tall matrices ($n \gg m$), KKT achieves the lowest runtime at smaller column counts ($m \le 100$), whereas PGD is faster for larger column counts ($m \ge 200$) and on square matrices, with slightly lower traced auxiliary memory than KKT in those regimes. Figure~\ref{fig:dominance} maps the fastest solver and speedup per shape, with bold white boundary lines delineating each solver's dominant region.
+
+\subsection{(b) Experiments using randomly sampled $A$ matrix of sizes ($8 \times 9$) to ($1\text{K} \times 9$)}
+Across all 993 row counts, \textbf{KKT} consistently achieved the lowest runtime (Figure~\ref{fig:runtime_exp_b}), followed by \textbf{SVD}, while \textbf{Preconditioned PGD} was slower due to repeated iterative updates. Both \textbf{KKT} and \textbf{PGD} matched \textbf{SVD}'s objective to rounding precision (within $8 \times 10^{-13}$). SVD scaled worse on tall $n \times 9$ matrices because its auxiliary memory grows linearly with row count $n$, whereas KKT and PGD kept memory nearly constant by operating on the compact $9 \times 9$ Gram matrix $A^\top A$. With early stopping enabled, PGD converged across all 993 sizes (Table~\ref{tab:pgd_conv}).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{dominance3.png}
+\captionof{figure}{Fastest solver and speedup over runner-up across 81 shapes.}
+\label{fig:dominance}
+\end{minipage}
+
+\vspace{4pt}
+\noindent
+\begin{minipage}[c]{0.58\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{runtime_experiment_b.png}
+    \captionof{figure}{Runtimes per solver across varying-row-sized $A$ matrices.}
+    \label{fig:runtime_exp_b}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.39\textwidth}
+    \centering
+    \scriptsize
+    \captionof{table}{PGD Convergence Results (Exp.\ b)}
+    \label{tab:pgd_conv}
+    \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Result} \\
+    \midrule
+    Matrices evaluated & 993 \\
+    Size range (rows $\times$ cols) & $8 \times 9$ to $1000 \times 9$ \\
+    Median PGD iterations & 30 \\
+    Stopping tolerance met & All 993 sizes \\
+    \bottomrule
+    \end{tabular}
+\end{minipage}
+
+\subsection{(c) Experiments using $A$ matrices computed from live video correspondences}
+
+We evaluated all three solvers across six runs per solver on two simulated 30~FPS Skydio X2 sequences (measuring runtime and memory in separate replays). Trajectory quality was assessed via \textbf{ATE RMSE} (global position error after rigid alignment), \textbf{Translational/Rotational RPE RMSE} (frame-to-frame drift), and \textbf{Motion-Update Success Rate} (valid frame-pair updates). As shown in Table~\ref{tab:video_perf}, \textbf{KKT} achieved the fastest runtime at \textbf{8.56~ms}---a \textbf{54.5\% reduction vs.\ SVD (18.81~ms)} and \textbf{29.7\% vs.\ PGD (12.17~ms)}---leaving substantial headroom inside the 33.3~ms 30~FPS budget. Because video-derived matrices are small ($1 \times 9$ to $160 \times 9$) and shared pipeline allocations dominate, all solvers used nearly identical memory ($\approx 64.3$~KiB). Table~\ref{tab:traj_acc} shows virtually identical trajectory accuracy and 75.54\% update reliability across all solvers, confirming \textbf{KKT} as the preferred solver for 8-Point pose estimation while aspect ratio governs general Rayleigh quotient selection.
+
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \scriptsize
+    \captionof{table}{Video Runtime \& Memory (Exp.\ c; median across 6 runs)}
+    \label{tab:video_perf}
+    \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Metric & KKT & SVD & Precond.\ PGD \\
+    \midrule
+    Runtime (ms) & \textbf{8.56} & 18.81 & 12.17 \\
+    Traced memory (KiB) & 64.37 & 64.36 & 64.31 \\
+    \bottomrule
+    \end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}
+    \centering
+    \scriptsize
+    \captionof{table}{Trajectory Accuracy \& Reliability (Exp.\ c)}
+    \label{tab:traj_acc}
+    \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Metric & KKT & SVD & Precond.\ PGD \\
+    \midrule
+    ATE RMSE (m) & 4.518007 & 4.518007 & 4.517964 \\
+    Trans.\ RPE RMSE (m) & 0.178942 & 0.178942 & 0.178941 \\
+    Rot.\ RPE RMSE ($^\circ$) & 2.025067 & 2.025067 & 2.025067 \\
+    Motion-update rate & 75.54\% & 75.54\% & 75.54\% \\
+    \bottomrule
+    \end{tabular}
+\end{minipage}
+
+\section{Conclusion}
+
+We benchmarked SVD, KKT, and Preconditioned PGD for Rayleigh quotient minimization across synthetic dimensions and integrated them into a live monocular 8-Point Algorithm visual odometry pipeline. All three solvers achieved real-time CPU performance with nearly identical trajectory accuracy, while \textbf{KKT} reduced live runtime by 54.5\% over SVD on tall $n \times 9$ systems. Future work will explore iterative eigensolvers, more diverse flight sequences, and full factor-graph SLAM integration.
+
+\begin{thebibliography}{9}
+\footnotesize
+\setlength{\itemsep}{1pt}
+\bibitem{ref1} D.~Scaramuzza and F.~Fraundorfer, ``Visual Odometry: Part I,'' \emph{IEEE RAM}, vol.~18, no.~4, pp.~80--92, 2011. \url{https://doi.org/10.1109/MRA.2011.943233}
+\bibitem{ref2} C.~Cadena et al., ``Past, Present, and Future of SLAM,'' \emph{IEEE TRO}, vol.~32, no.~6, pp.~1309--1332, 2016. \url{https://doi.org/10.1109/TRO.2016.2624754}
+\bibitem{ref3} R.~Mur-Artal et al., ``ORB-SLAM,'' \emph{IEEE TRO}, vol.~31, no.~5, pp.~1147--1163, 2015. \url{https://doi.org/10.1109/TRO.2015.2463671}
+\bibitem{ref4} H.~C.~Longuet-Higgins, ``A computer algorithm for reconstructing a scene from two projections,'' \emph{Nature}, vol.~293, pp.~133--135, 1981.
+\bibitem{ref5} R.~I.~Hartley, ``In defense of the eight-point algorithm,'' \emph{IEEE TPAMI}, vol.~19, no.~6, pp.~580--593, 1997.
+\bibitem{ref6} J.~Nocedal and S.~J.~Wright, \emph{Numerical Optimization}, 2nd ed., Springer, 2006 (preconditioning/regularization).
+\bibitem{ref7} P.-A.~Absil et al., \emph{Optimization Algorithms on Matrix Manifolds}, Princeton Univ.\ Press, 2008 (spherical optimization).
+\bibitem{ref8} B.~O'Donoghue and E.~Cand\`es, ``Adaptive Restart for Accelerated Gradient Schemes,'' arXiv:1204.3982, 2012.
+\end{thebibliography}
+
+\section{Teammate Contributions}
+\begin{itemize}[nosep, leftmargin=1.3em]
+    \item \textbf{Ayush Saha} led overall project coordination and report structuring, authoring the Abstract, Introduction, Experimental Setup, and theoretical complexity analysis. He also architected and implemented the monocular 8-Point Algorithm visual odometry pipeline, encompassing MuJoCo Skydio X2 simulation data collection, frame-to-frame keypoint tracking, linear system construction ($Af \approx 0$), relative pose decomposition, and the baseline SVD solver.
+    \item \textbf{Shengjun Sun} contributed to solver development, empirical benchmarking, and comparative performance evaluation across matrix regimes. Specifically, he formulated and implemented the KKT-based minimum eigensolver and Preconditioned Accelerated PGD algorithms, executed and analyzed the synthetic scaling, convergence, objective accuracy, and live-video experiments, and synthesized the resulting solver-selection conclusions.
+\end{itemize}
+
+\section{Appendix}
+All benchmark datasets, supplementary figures, and full solver/evaluation code are available at: \url{https://github.com/AyushSaha103/2026_ISE633_FinalProjectReport}.
+
+\end{document}

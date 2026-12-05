@@ -1,0 +1,286 @@
+{
+  "config": {
+    "row_sizes": [
+      0,
+      1,
+      32,
+      100,
+      200,
+      350,
+      500,
+      700,
+      850,
+      1000
+    ],
+    "col_sizes": [
+      0,
+      1,
+      32,
+      100,
+      200,
+      350,
+      500,
+      700,
+      850,
+      1000
+    ],
+    "seed": 20261130,
+    "repeats": 3,
+    "pgd_iterations": 300,
+    "pgd_mode": "fixed",
+    "tol": 1e-08,
+    "dtype": "float64",
+    "blas_threads": 1,
+    "sampling": "independent entries; alternating +/-180 and +/-240 columns"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "blas": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "timer": "perf_counter_ns",
+    "memory": "tracemalloc peak in separate solve; supplemental sampled RSS delta, 1 ms",
+    "elapsed_seconds": 133.8491973880009
+  },
+  "runtime_fits": {
+    "KKT + eigen": {
+      "coefficients": [
+        2.1950644134244897,
+        61.86434074985947,
+        96.94538625003017
+      ],
+      "terms": [
+        "1",
+        "nm\u00b2 / 10\u2079",
+        "m\u00b3 / 10\u2079"
+      ],
+      "plane_coefficients": [
+        -21.232618380468686,
+        17.905893422930646,
+        112.1166235523339
+      ],
+      "theory": {
+        "r2": 0.9953957382657151,
+        "rmse": 2.877091278081129
+      },
+      "plane": {
+        "r2": 0.8665261199146979,
+        "rmse": 15.49072632970706
+      },
+      "held_out": {
+        "theory": {
+          "r2": 0.9980724459714942,
+          "rmse": 2.018195486268187
+        },
+        "plane": {
+          "r2": 0.8419513363400183,
+          "rmse": 18.274914955934737
+        }
+      },
+      "observations": 81,
+      "units": "ms"
+    },
+    "SVD + nullspace recovery": {
+      "coefficients": [
+        3.014124684958176,
+        317.3260571145221
+      ],
+      "terms": [
+        "1",
+        "nm\u00b7min(n,m) / 10\u2079"
+      ],
+      "plane_coefficients": [
+        -47.07257888371664,
+        95.78745179905158,
+        98.31723637492374
+      ],
+      "theory": {
+        "r2": 0.9952837808671754,
+        "rmse": 4.20259215866393
+      },
+      "plane": {
+        "r2": 0.6080310702611378,
+        "rmse": 38.31299293291878
+      },
+      "held_out": {
+        "theory": {
+          "r2": 0.9973386907194255,
+          "rmse": 3.0783749130443923
+        },
+        "plane": {
+          "r2": 0.5886237586210701,
+          "rmse": 38.27308234766323
+        }
+      },
+      "observations": 81,
+      "units": "ms"
+    },
+    "PGD via M": {
+      "coefficients": [
+        1.7102387344101482,
+        20.802246370193153,
+        124.17841918097318
+      ],
+      "terms": [
+        "1",
+        "nm\u00b2 / 10\u2079",
+        "Tm\u00b2 / 10\u2079"
+      ],
+      "plane_coefficients": [
+        -5.776317271643578,
+        6.330447348505388,
+        44.11816473004716
+      ],
+      "theory": {
+        "r2": 0.9967691764348441,
+        "rmse": 0.9194191712942867
+      },
+      "plane": {
+        "r2": 0.9175343540727735,
+        "rmse": 4.645082874239866
+      },
+      "held_out": {
+        "theory": {
+          "r2": 0.9968301059797939,
+          "rmse": 1.0411348941633862
+        },
+        "plane": {
+          "r2": 0.9374905778205456,
+          "rmse": 4.623356401163263
+        }
+      },
+      "observations": 81,
+      "units": "ms"
+    }
+  },
+  "memory_fits": {
+    "KKT + eigen": {
+      "coefficients": [
+        0.015058842326554769,
+        30.58539980544804
+      ],
+      "terms": [
+        "1",
+        "m\u00b2 / 10\u2076"
+      ],
+      "plane_coefficients": [
+        -3.165368570060496,
+        -0.002805897872999452,
+        29.268202424430633
+      ],
+      "theory": {
+        "r2": 0.9999994090562008,
+        "rmse": 0.008104094458524969
+      },
+      "plane": {
+        "r2": 0.9314933644460229,
+        "rmse": 2.7592923954157724
+      },
+      "held_out": {
+        "theory": {
+          "r2": 0.9999990413087885,
+          "rmse": 0.009635342218987004
+        },
+        "plane": {
+          "r2": 0.9172790886677084,
+          "rmse": 2.8303192570058275
+        }
+      },
+      "observations": 81,
+      "units": "MiB"
+    },
+    "SVD + nullspace recovery": {
+      "coefficients": [
+        0.0,
+        22.308281051767192
+      ],
+      "terms": [
+        "1",
+        "(n+m)min(n,m) / 10\u2076"
+      ],
+      "plane_coefficients": [
+        -7.2478978844844555,
+        16.2340560029016,
+        16.236443101076553
+      ],
+      "theory": {
+        "r2": 0.998597503032782,
+        "rmse": 0.3669938190867494
+      },
+      "plane": {
+        "r2": 0.6634112566792447,
+        "rmse": 5.685354877015419
+      },
+      "held_out": {
+        "theory": {
+          "r2": 0.9991559558116688,
+          "rmse": 0.2762423664685826
+        },
+        "plane": {
+          "r2": 0.6306873120972694,
+          "rmse": 5.778362827244031
+        }
+      },
+      "observations": 81,
+      "units": "MiB"
+    },
+    "PGD via M": {
+      "coefficients": [
+        0.0191763942051095,
+        15.278220235808172
+      ],
+      "terms": [
+        "1",
+        "m\u00b2 / 10\u2076"
+      ],
+      "plane_coefficients": [
+        -1.5696507260070376,
+        0.003108112496983395,
+        14.616022500684252
+      ],
+      "theory": {
+        "r2": 0.9999946261712024,
+        "rmse": 0.01220767504639225
+      },
+      "plane": {
+        "r2": 0.9309509539527714,
+        "rmse": 1.3837890467602414
+      },
+      "held_out": {
+        "theory": {
+          "r2": 0.9999970126874526,
+          "rmse": 0.010691157195634245
+        },
+        "plane": {
+          "r2": 0.9339419781673096,
+          "rmse": 1.589817106738472
+        }
+      },
+      "observations": 81,
+      "units": "MiB"
+    }
+  }
+}
