@@ -1,0 +1,366 @@
+[
+  {
+    "path": "original_code/experiment_b/benchmark_runtime_2d.py",
+    "original_name": "benchmark_runtime_2d.py",
+    "sha256": "cff00e65402657d271258b2ab9e4ed8676eb449a5283b0defa1877b6b8b5d076",
+    "classification": "recovered original script",
+    "notes": "Separate 2-D tracemalloc benchmark variant; exact run settings are not recovered."
+  },
+  {
+    "path": "original_code/experiment_b/benchmark_memory_2d.py",
+    "original_name": "benchmark_memory_2d.py",
+    "sha256": "ceafc9b5867a7bdc42afd4f5cc1b0859539af9b53287ecfcdc6566fcfa9c4776",
+    "classification": "recovered original script",
+    "notes": "Separate 2-D tracemalloc benchmark variant; exact run settings are not recovered."
+  },
+  {
+    "path": "original_code/experiment_b/benchmark_three_solvers_matrices.ipynb",
+    "original_name": "benchmark_three_solvers_matrices.ipynb",
+    "sha256": "9b2140865d82d575b53e6f5a08abea4515cef002e5d9dc02dcc030c61ef94a9e",
+    "classification": "recovered original benchmark source",
+    "notes": "Recovered from original three_solver_benchmarks.zip; notebook has no measured outputs."
+  },
+  {
+    "path": "original_code/experiment_c/benchmark_three_solvers_video.py",
+    "original_name": "benchmark_three_solvers_video.py",
+    "sha256": "81b52043f09adb50f6d01b0ef813673af60440fe70bbf0a3d0f2cde3aa5d8a70",
+    "classification": "recovered original benchmark source",
+    "notes": "Recovered from original three_solver_benchmarks.zip; notebook has no measured outputs."
+  },
+  {
+    "path": "original_code/shared/README.txt",
+    "original_name": "README.txt",
+    "sha256": "095c3ede0dbb5dd83535cdf6ffebdf650124d14124b55d94841d423063ea5895",
+    "classification": "recovered original benchmark source",
+    "notes": "Recovered from original three_solver_benchmarks.zip; notebook has no measured outputs."
+  },
+  {
+    "path": "original_code/experiment_b/preconditioned_pgd_memory_vs_size.ipynb",
+    "original_name": "preconditioned_pgd_memory_vs_size.ipynb",
+    "sha256": "a0f599d8c52f7d4d744b9fba30a100b2f9a44e279cc0c542517d16a810bc09e6",
+    "classification": "recovered original notebook",
+    "notes": ""
+  },
+  {
+    "path": "original_code/experiment_b/preconditioned_pgd_runtime_vs_size.ipynb",
+    "original_name": "preconditioned_pgd_runtime_vs_size.ipynb",
+    "sha256": "bd30bd2f92b8adce4fb6f9619eb06602514f345f4971f65c272594141572ccf6",
+    "classification": "recovered original notebook",
+    "notes": ""
+  },
+  {
+    "path": "original_code/experiment_b/executed_pgd_runtime_and_iterations.ipynb",
+    "original_name": "preconditioned_pgd_runtime_vs_size (3).ipynb",
+    "sha256": "291ba206edee328651ebf4673bc13581c919d4ffed4a61ced7a83ad724eae48f",
+    "classification": "recovered executed notebook",
+    "notes": "Original bytes, renamed for clarity; contains convergence output and plots, not full 993-row CSV."
+  },
+  {
+    "path": "original_code/experiment_c/earlier_variants/benchmark_solvers.py",
+    "original_name": "benchmark_solvers.py",
+    "sha256": "573bed1ca578a211bd5f645d52e98865b9b71d035b85fe9bbefd1bf5714c7554",
+    "classification": "recovered earlier benchmark source",
+    "notes": "Do not substitute for final three-solver combined runner without checking configuration."
+  },
+  {
+    "path": "original_code/experiment_c/earlier_variants/benchmark_solver_memory.py",
+    "original_name": "benchmark_solver_memory.py",
+    "sha256": "7d9fa7ebe74c25d1e004a4daaf1b8a819c8c5fee43c1eb9e9d60239f53860817",
+    "classification": "recovered earlier benchmark source",
+    "notes": "Do not substitute for final three-solver combined runner without checking configuration."
+  },
+  {
+    "path": "original_code/development_history/solve_fundamental_pgd.py",
+    "original_name": "solve_fundamental_pgd.py",
+    "sha256": "7c4ec825d1adeaf2e0b6ec40e5493bdc06470a0221c193cb00bbbc20fd83ae24",
+    "classification": "earlier development variant",
+    "notes": "Not the final preconditioned 256-update, 1e-10 solver; retained only as development history."
+  },
+  {
+    "path": "original_code/development_history/fast_pgd_fundamental.py",
+    "original_name": "fast_pgd_fundamental.py",
+    "sha256": "53c580ffe4b699634aa242708d6d3b82392882d12cf32cdcd76e50965f38467b",
+    "classification": "earlier development variant",
+    "notes": "Not the final preconditioned 256-update, 1e-10 solver; retained only as development history."
+  },
+  {
+    "path": "original_code/development_history/pgd_runtime_memory_iterations_colab.ipynb",
+    "original_name": "pgd_runtime_memory_iterations_colab.ipynb",
+    "sha256": "28517b56bd453f0f8fbb0fe6b246d443e2390f41517dacabe70d5ce8d8d4422c",
+    "classification": "earlier development variant",
+    "notes": "Not the final preconditioned 256-update, 1e-10 solver; retained only as development history."
+  },
+  {
+    "path": "original_code/development_history/preconditioned_pgd.ipynb",
+    "original_name": "preconditioned_pgd.ipynb",
+    "sha256": "df437b5bf4638d51b8dae66c8ef0052cd283c9247627b39c57b00b51c17a0b4c",
+    "classification": "earlier development variant",
+    "notes": "Not the final preconditioned 256-update, 1e-10 solver; retained only as development history."
+  },
+  {
+    "path": "original_code/experiment_c/project_snapshot/Helpers/offline_drone_state_estimator/pose_estimation/EightPointPoseSolver.py",
+    "original_name": "EightPointPoseSolver(2).py",
+    "sha256": "472f8d2a13bbefb77085671695e637f8e081d06c4020f7cb43c6c3d09a0b6234",
+    "classification": "recovered original three-solver module",
+    "notes": "Uploaded copy; contains all three methods. Historical exact file revision is not recorded in result settings."
+  },
+  {
+    "path": "original_code/experiment_c/project_snapshot/DroneStatePredictor_Offline.py",
+    "original_name": "DroneStatePredictor_Offline(2).py",
+    "sha256": "04fa78199dabe148e8841eb52cbeae5975104ef257e17ecd049fb62ee7fe6a99",
+    "classification": "recovered original offline script",
+    "notes": "Separate trajectory evaluation code; settings differ from final repeated benchmark. Preserve bytes."
+  },
+  {
+    "path": "original_code/experiment_c/project_snapshot/Helpers/offline_drone_state_estimator/pose_estimation/EightPointCameraPoseEstimator.py",
+    "original_name": "EightPointCameraPoseEstimator.py",
+    "sha256": "e7f57facf6a10bdfec60884d6ea15f234ab4235c4424886f33092f1a5c94494f",
+    "classification": "recovered original estimator",
+    "notes": ""
+  },
+  {
+    "path": "original_code/experiment_c/project_snapshot/Helpers/offline_drone_state_estimator/visualization/CameraTrajectoryViewer.py",
+    "original_name": "CameraTrajectoryViewer.py",
+    "sha256": "474548a4aa34eea0225214e4205f967d19d37057dcfd3853025276f166995633",
+    "classification": "recovered original visualization module",
+    "notes": ""
+  },
+  {
+    "path": "original_code/experiment_c/project_snapshot/Helpers/offline_drone_state_estimator/visualization/CameraPoseComparisonViewer.py",
+    "original_name": "CameraPoseComparisonViewer.py",
+    "sha256": "aea1dccb80c97e10ce43a48377a379e3bc94c75d8afac44bb22946649e8c5dbc",
+    "classification": "recovered original visualization module",
+    "notes": ""
+  },
+  {
+    "path": "original_code/experiment_c/project_snapshot/Helpers/offline_drone_state_estimator/visualization/VideoComparisonViewer.py",
+    "original_name": "VideoComparisonViewer.py",
+    "sha256": "bed17d96bfaa0bcf846272fb6bb0652629d4830e47b138d36459451a0b3eb480",
+    "classification": "recovered original visualization module",
+    "notes": ""
+  },
+  {
+    "path": "original_code/experiment_c/auxiliary_evaluation/trajectory_metrics.py",
+    "original_name": "trajectory_metrics.py",
+    "sha256": "b1768e66e0197ccac8e761389c923d613f5528466d7dda353ad6165fd226a002",
+    "classification": "recovered auxiliary evaluation source",
+    "notes": "Do not assume these metric conventions generated the reported trajectory table. The offline script contains the reported pipeline conventions."
+  },
+  {
+    "path": "original_code/experiment_c/auxiliary_evaluation/camera_extrinsics_trajectory.py",
+    "original_name": "camera_extrinsics_trajectory.py",
+    "sha256": "890900382fc7a3cff2c074f2237e321c0738873d76d66f8d3c4f10962024c5eb",
+    "classification": "recovered auxiliary evaluation source",
+    "notes": "Do not assume these metric conventions generated the reported trajectory table. The offline script contains the reported pipeline conventions."
+  },
+  {
+    "path": "original_results/experiment_c/final_repeated_run/per_frame.csv",
+    "original_name": "per_frame(1).csv",
+    "sha256": "51b66155238f7a08beb35700c5bbff6a4538dd2f271f80fa5253da2b16598d4f",
+    "classification": "original measured data",
+    "notes": "Three solvers, six measured runs per solver per phase; timing and memory separate."
+  },
+  {
+    "path": "original_results/experiment_c/final_repeated_run/runs.csv",
+    "original_name": "runs(1).csv",
+    "sha256": "aae139023d1f86e66baa05a62c21f97c430a2a9b7e329aa79e757969ee4560d7",
+    "classification": "original measured data",
+    "notes": "Three solvers, six measured runs per solver per phase; timing and memory separate."
+  },
+  {
+    "path": "original_results/experiment_c/final_repeated_run/comparison_summary.csv",
+    "original_name": "comparison_summary.csv",
+    "sha256": "8ad030e7e0d642515194d6e821c1498680b0007a23685fcc776741a18b509b14",
+    "classification": "original measured data",
+    "notes": "Three solvers, six measured runs per solver per phase; timing and memory separate."
+  },
+  {
+    "path": "original_results/experiment_c/final_repeated_run/settings.json",
+    "original_name": "settings(2).json",
+    "sha256": "18379f96c982775da615376044231f1cc96d529db43e727c6494b5d64d2c79af",
+    "classification": "original measured data",
+    "notes": "Three solvers, six measured runs per solver per phase; timing and memory separate."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/per_frame.csv",
+    "original_name": "per_frame.csv",
+    "sha256": "1712d9a5f6d2db6b633c8f5aae57d4ff2707fa72bdb49de3cd965402e3927cdf",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/runs.csv",
+    "original_name": "runs.csv",
+    "sha256": "15497cdc6e449dc402adcb1172d10dca8489b90ad03d4d83ea380e1604fdc534",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/memory_per_frame.csv",
+    "original_name": "memory_per_frame.csv",
+    "sha256": "b6406d49e95fb9330b25bc5d2a77cf57fe544f7cf89007b5de2d652b9529362e",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/memory_runs.csv",
+    "original_name": "memory_runs.csv",
+    "sha256": "7a8729936a7fd615b0ea72c9c24c55231dc0dccba94e043cb87216927997cb6b",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/settings.json",
+    "original_name": "settings.json",
+    "sha256": "57146eac3c186c66b42194bafbbc9c33bd846fd41655ce5339eea07140586115",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/settings(1).json",
+    "original_name": "settings(1).json",
+    "sha256": "a5fc432ca97f3f90e34fb568c807a097b1d38ef54ba59ebc82811cf43feab71d",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/KKT_timing_20261126_000234_522234.csv",
+    "original_name": "KKT_timing_20261126_000234_522234.csv",
+    "sha256": "e5353c471c1dc9915181ef5ed985b4daac1a6febbc67896f3f9e80b668dbf672",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/SVD_timing_20261126_000433_626083.csv",
+    "original_name": "SVD_timing_20261126_000433_626083.csv",
+    "sha256": "83f45d986858f373302380870a6f43fdda33da9b2180151478fe3aeaf9a1064d",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/SVD_memory_20261126_000619_099672.csv",
+    "original_name": "SVD_memory_20261126_000619_099672.csv",
+    "sha256": "eb66f2abddc4154f0cc224c10a1ac4f55a69936686ec7f7ac447a9c66db12bd8",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/KKT_memory_20261126_000006_247158.csv",
+    "original_name": "KKT_memory_20261126_000006_247158.csv",
+    "sha256": "ddeacf27c4095f5fa67ccc6f0a4b487aa5cb4bd1ea163d961776315657c8c65e",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/KKT_A_sizes_20261125_222249_968332.csv",
+    "original_name": "KKT_A_sizes_20261125_222249_968332.csv",
+    "sha256": "cc510b92c4beb93c4b1805029e60db8e0fe8793f967609028883977de1ca9724",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/SVD_A_sizes_20261125_221528_929002.csv",
+    "original_name": "SVD_A_sizes_20261125_221528_929002.csv",
+    "sha256": "cc510b92c4beb93c4b1805029e60db8e0fe8793f967609028883977de1ca9724",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "original_results/experiment_c/earlier_separate_records/KKT_pose_errors_20261125_224055_571023.csv",
+    "original_name": "KKT_pose_errors_20261125_224055_571023.csv",
+    "sha256": "fa36a9d583541111a79c13b9709e60a746f2884330fc551ac2766b26730f4f04",
+    "classification": "original earlier measured data",
+    "notes": "Different runs/scopes; not pooled into final repeated benchmark. KKT memory file has only 488 rows. Single KKT pose-error CSV is not sufficient to reconstruct the three aligned trajectories."
+  },
+  {
+    "path": "reported_figures/slide_29_B_runtime.jpeg",
+    "original_name": "presentation PDF page 29, embedded image",
+    "sha256": "c316196584112f727d1a2d1861faa03efcb236d56e6e84b8a97ccf4897c6c4a2",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/slide_30_B_memory.jpeg",
+    "original_name": "presentation PDF page 30, embedded image",
+    "sha256": "c997f3f860809c8efd535ac7f024c5b50f04f5a4f209af7f0da4041d5685b1ba",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/slide_32_C_earlier_runtime.jpeg",
+    "original_name": "presentation PDF page 32, embedded image",
+    "sha256": "dcfb10c91a8215bc2403f215b2c64f716b88065a16cf79eb28096b17ce54fcaf",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/slide_34_B_pgd_iterations.jpeg",
+    "original_name": "presentation PDF page 34, embedded image",
+    "sha256": "3caa0cd47b1769292fd46e40fb9b5ededba09131ab778f17c0a5a8960a510f87",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/slide_36_C_trajectory_accuracy.jpeg",
+    "original_name": "presentation PDF page 36, embedded image",
+    "sha256": "6326e81fe2d404436c18225b42f80a703a5071896f48e9c82ae71838f66c618a",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/slide_37_C_accuracy_metric_illustration.jpeg",
+    "original_name": "presentation PDF page 37, embedded image",
+    "sha256": "c7844708e26c6410c361f0f14d4ede5aacc3f5c2dc580976998abc8381d40925",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/slide_38_B_objective_discrepancy.jpeg",
+    "original_name": "presentation PDF page 38, embedded image",
+    "sha256": "670e0f9c62c6f4dd837eda3b4ef352af09c74c00f2d5171574ce1b9cbe3f2065",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/slide_40_C_repeated_runtime.jpeg",
+    "original_name": "presentation PDF page 40, embedded image",
+    "sha256": "fabc3270d81afc6405c23528ddd1749429a5470bd592e5030e1d005011786239",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/slide_41_C_repeated_memory.jpeg",
+    "original_name": "presentation PDF page 41, embedded image",
+    "sha256": "c04fe335dff2a237439ba0fac38b17e6f6188090bc28cd773ef338c32732fd84",
+    "classification": "original slide embedded image",
+    "notes": "Extracted image bytes; not reverse-engineered numerical data."
+  },
+  {
+    "path": "reported_figures/additional_original_uploads/KKT and SVD running time.png",
+    "original_name": "KKT and SVD running time.png",
+    "sha256": "b097c6251e476ffac55711a5247c92a28436d09371083673307fb35cd9f6d51b",
+    "classification": "original uploaded figure",
+    "notes": "May use an earlier benchmark variant; filename alone does not prove exact source CSV."
+  },
+  {
+    "path": "reported_figures/additional_original_uploads/memory_comparison_running_median.png",
+    "original_name": "memory_comparison_running_median.png",
+    "sha256": "06aebb15d32acc6a07e454675bdc3740bb55306bfc5e45f75ae91d9247773e38",
+    "classification": "original uploaded figure",
+    "notes": "May use an earlier benchmark variant; filename alone does not prove exact source CSV."
+  },
+  {
+    "path": "reported_figures/additional_original_uploads/video_runtime_comparison.png",
+    "original_name": "video_runtime_comparison.png",
+    "sha256": "ff3e49363f01d0b75074183ab3cdc99f2c4f7986e6ff52183fddaf25ba9cb85e",
+    "classification": "original uploaded figure",
+    "notes": "May use an earlier benchmark variant; filename alone does not prove exact source CSV."
+  },
+  {
+    "path": "reported_figures/additional_original_uploads/video_memory_comparison.png",
+    "original_name": "video_memory_comparison.png",
+    "sha256": "a5ef010823114eafc7281572b411dbdd414b71d8ecfad35bcae1c132dd1b51d7",
+    "classification": "original uploaded figure",
+    "notes": "May use an earlier benchmark variant; filename alone does not prove exact source CSV."
+  }
+]

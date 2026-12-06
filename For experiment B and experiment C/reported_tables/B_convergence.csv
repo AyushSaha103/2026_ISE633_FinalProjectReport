@@ -1,0 +1,10 @@
+metric,reported_value,source
+sizes,993,PDF p35 / executed notebook
+minimum_rows,8,PDF p28
+maximum_rows,1000,PDF p28
+columns,9,PDF p28
+converged_sizes,993,PDF p35 / executed notebook
+minimum_updates,3,PDF p35 / executed notebook
+median_updates,30,PDF p35 / executed notebook
+maximum_updates,107,PDF p35 / executed notebook
+stationarity_tolerance,1e-10,PDF p35

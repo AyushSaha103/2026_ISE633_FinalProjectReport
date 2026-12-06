@@ -1,0 +1,4 @@
+solver,sizes,usable_sizes,converged_sizes,median_updates,max_absolute_objective_gap,max_scaled_objective_gap
+KKT,9,9,,,6.821210263296962e-13,1.5270155557344053e-16
+SVD,9,9,,,0.0,0.0
+PGD,9,9,9,36.0,1.1368683772161603e-12,1.9470576521473172e-16

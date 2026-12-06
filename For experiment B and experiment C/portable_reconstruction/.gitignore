@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+*.nbc
+*.nbi
+build/
+dist/
+outputs/
+cache/
+recordings/
+*.mp4
+*.avi
+*.mov

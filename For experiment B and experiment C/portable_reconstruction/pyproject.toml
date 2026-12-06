@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ise633-evaluation"
+version = "1.0.0"
+description = "Reproducible nine-column solver sweep and RGB-D pose-estimation evaluation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "matplotlib>=3.7,<4", "threadpoolctl>=3.1,<4"]
+
+[project.optional-dependencies]
+fast = ["numba>=0.59,<1"]
+video = ["opencv-python>=4.8,<6"]
+
+[project.scripts]
+ise633-eval = "ise633_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

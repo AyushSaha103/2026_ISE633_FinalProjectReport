@@ -1,0 +1,10 @@
+{
+  "original_C_log_audit": "PASS: 180 numeric comparisons plus frame/status/hash checks",
+  "recovered_source_syntax": "PASS: 36 Python files and 29 original notebook code cells",
+  "recovered_original_hashes": "PASS",
+  "portable_reconstruction_tests": "PASS: 13 tests, Python backend",
+  "collector_smoke_check": "PASS: selected source/CSV; excluded video",
+  "original_B_performance_rerun": "not performed",
+  "original_C_recording_rerun": "not performed",
+  "historical_trajectory_table_independent_recalculation": "not possible with recovered inputs"
+}

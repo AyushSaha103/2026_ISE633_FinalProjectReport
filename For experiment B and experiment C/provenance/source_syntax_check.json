@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "python_files_parsed": 36,
+  "original_notebook_code_cells_parsed": 29,
+  "original_file_hashes": "all matched",
+  "note": "Syntax parsing does not validate missing dependencies or run original experiments."
+}

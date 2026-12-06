@@ -1,0 +1,4 @@
+solver,median_run_mean_runtime_ms,median_run_peak_traced_KiB
+KKT,8.56,64.37
+SVD,18.81,64.36
+Preconditioned PGD,12.17,64.31

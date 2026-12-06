@@ -1,0 +1,18 @@
+test_explicit_python_backend_uses_the_same_solution (test_evaluation.AdditionalContractTests.test_explicit_python_backend_uses_the_same_solution) ... ok
+test_metric_depth_required_and_monocular_metrics_omitted (test_evaluation.AdditionalContractTests.test_metric_depth_required_and_monocular_metrics_omitted) ... ok
+test_design_matrix_round_trip (test_evaluation.MetricTests.test_design_matrix_round_trip) ... ok
+test_known_relative_rotation_error (test_evaluation.MetricTests.test_known_relative_rotation_error) ... ok
+test_rigid_alignment_does_not_fit_scale (test_evaluation.MetricTests.test_rigid_alignment_does_not_fit_scale) ... ok
+test_full_metric_geometry_for_all_solvers (test_evaluation.ReplayTests.test_full_metric_geometry_for_all_solvers) ... ok
+test_memory_region_and_output_overwrite_protection (test_evaluation.ReplayTests.test_memory_region_and_output_overwrite_protection) ... ok
+test_rejected_pairs_hold_pose_and_hashes_protect_inputs (test_evaluation.ReplayTests.test_rejected_pairs_hold_pose_and_hashes_protect_inputs) ... ok
+test_ransac_rejects_incorrect_matches (test_evaluation.RobustGeometryTests.test_ransac_rejects_incorrect_matches) ... ok
+test_degenerate_inputs_and_validation (test_evaluation.SolverTests.test_degenerate_inputs_and_validation) ... ok
+test_iteration_limit_not_replaced_by_direct_solution (test_evaluation.SolverTests.test_iteration_limit_not_replaced_by_direct_solution) ... ok
+test_random_and_underdetermined_minima (test_evaluation.SolverTests.test_random_and_underdetermined_minima) ... ok
+test_scaling_keeps_minimizing_direction (test_evaluation.SolverTests.test_scaling_keeps_minimizing_direction) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.245s
+
+OK

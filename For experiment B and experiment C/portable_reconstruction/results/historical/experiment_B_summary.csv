@@ -1,0 +1,8 @@
+metric,value,unit
+matrices_evaluated,993,matrices
+minimum_rows,8,rows
+maximum_rows,1000,rows
+columns,9,columns
+median_pgd_updates,30,updates
+pgd_converged_sizes,993,sizes
+total_sizes,993,sizes

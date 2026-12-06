@@ -1,0 +1,30 @@
+{
+  "recording": "C:\\Users\\sheng\\Desktop\\2026_Geo2Sim\\Outputs\\DataRecordings\\2026-11-24_00-46-09_891956-0800",
+  "solvers": [
+    "KKT",
+    "SVD"
+  ],
+  "repeats_per_solver": 6,
+  "warmups_per_solver": 1,
+  "random_seed": 7,
+  "python": "3.12.4",
+  "numpy": "2.4.2",
+  "opencv": "5.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "tracker_settings": "OpticalFlowSettings(redetection_fps=2.5, max_points=160, min_distance_px=5.0, grid_rows=3, grid_columns=4, max_points_per_cell=24, quality_level=0.03, block_size=5, min_corner_eigenvalue=0.001, min_local_stddev=8.0, border_margin_px=5, lk_window_size=21, lk_pyramid_levels=3, lk_iterations=30, lk_epsilon=0.01, lk_min_eigenvalue=0.0003, max_lk_error=18.0, max_forward_backward_error_px=0.75, max_displacement_px=60.0, trail_length=24, min_correspondence_frames=5)",
+  "estimator_settings": "EightPointPoseSettings(ransac_iterations=96, ransac_threshold_px=1.0, min_inlier_fraction=0.5, min_cheirality_fraction=0.6, max_reprojection_error_px=2.0, min_parallax_degrees=0.1, stationary_threshold_px=0.05, min_depth_points=6, max_scale_relative_mad=0.5, max_depth_consistency_error_m=0.1, max_depth_consistency_relative_error=0.02, min_depth_consistency_fraction=0.6, monocular_translation_scale=1.0, random_seed=7)",
+  "process_resolution": [
+    640,
+    480
+  ],
+  "use_depth_scale": true,
+  "depth_source": "recorded",
+  "measurement": "Peak additional traced allocations per pose-estimation call, in KiB",
+  "memory_scope": "get_A_matrix + get_delR_delt only; initialization excluded from summaries",
+  "limitations": "Excludes existing inputs and other processes; native-library workspace may be untracked. Not total process RAM.",
+  "rendering": false,
+  "encoding": false,
+  "memory_tracing": true,
+  "warmups_traced": false,
+  "runtime_measurements": false
+}

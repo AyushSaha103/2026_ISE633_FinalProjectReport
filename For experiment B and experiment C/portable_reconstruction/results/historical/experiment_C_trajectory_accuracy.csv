@@ -1,0 +1,4 @@
+solver,ate_rmse_m,translation_rpe_rmse_m,rotation_rpe_rmse_degrees,motion_update_success_percent
+KKT,4.518007,0.178942,2.025067,75.54
+SVD,4.518007,0.178942,2.025067,75.54
+Preconditioned PGD,4.517964,0.178941,2.025067,75.54
