@@ -100,7 +100,7 @@ Our preconditioned accelerated projected gradient descent (PGD) solves $\min_{\p
 
 ### (a) Experiments using randomly sampled A matrices of sizes (1 x 1) to (1K x 1K)
 
-We evaluated each of the three solvers—SVD, KKT, and PGD—on 81 different $A$ matrix shapes. Unlike Experiments (b) and (c), where early stopping is capped at 256 iterations as described in Methods, Experiment (a) disabled early stopping and ran PGD for a fixed $T=300$ iterations to isolate fixed-iteration scaling behavior. Figures 1 and 2 show our measured runtime and peak traced auxiliary memory values for select fixed row/column sizes of the $A$ matrix. Figure 2 additionally shows dashed lines indicating the theoretical memory bounds, which we parametrically fit to our measured values.
+We evaluated each of the three solvers—SVD, KKT, and PGD—on 81 different $A$ matrix shapes. Unlike Experiments (b) and (c), which use the 256-iteration Cholesky-preconditioned Nesterov PGD with early stopping described in Methods, Experiment (a) used simplified fixed-step normalized updates ($f \leftarrow \operatorname{normalize}(f - 2\alpha A^\top A f)$, $\alpha = 0.45 / \|A^\top A\|_\infty$) for a fixed $T=300$ iterations without Cholesky preconditioning or early stopping to isolate baseline $O(nm^2 + Tm^2)$ scaling. Figures 1 and 2 show our measured runtime and peak traced auxiliary memory values for select fixed row/column sizes of the $A$ matrix. Figure 2 additionally shows dashed lines indicating the theoretical memory bounds, which we parametrically fit to our measured values.
 
 ![Figure 1. Runtime across tall, wide and square A matrices.](runtime.png)
 
@@ -137,7 +137,7 @@ To assess real-world performance within our monocular 8-Point Algorithm pipeline
 
 - **Absolute Trajectory Error (ATE RMSE):** Overall global position error across the trajectory following rigid alignment without scale adjustment.
 - **Translational and Rotational Relative Pose Error (RPE RMSE):** Frame-to-frame translational and rotational drift between consecutive processed frames.
-- **Motion-Update Success Rate:** Operational reliability of the pose-estimation pipeline, measured as the percentage of consecutive frame pairs yielding a valid relative motion update.
+- **Motion-Update Success Rate (Tracking Success Rate):** Percentage of consecutive frame pairs whose solved relative pose passed validity checks and was accumulated into the estimated trajectory. For the remaining frame pairs (e.g., frames with insufficient tracked correspondences or parallax), we still solved the optimization objective and recorded solver runtime and memory for benchmarking, but skipped accumulating their predicted pose estimates into the trajectory.
 
 ![Figure 5: Metrics Employed for Camera Pose Estimation Accuracy](metrics_experiment_c.png)
 
@@ -156,7 +156,7 @@ In contrast to Experiment (b), all three solvers exhibited nearly identical addi
 
 #### Trajectory Accuracy and Pipeline Reliability
 
-As shown in Table 5, all three solvers produced virtually identical trajectory accuracy—with ATE RMSE around **4.518 m**, translational RPE RMSE around **0.179 m**, and rotational RPE RMSE of **2.025°**—alongside an identical **75.54%** motion-update success rate (the $4.3 \times 10^{-5}\text{ m}$ ATE difference for **Preconditioned PGD** is negligible and within numerical noise).
+As shown in Table 5, all three solvers produced virtually identical trajectory accuracy—with ATE RMSE around **4.518 m**, translational RPE RMSE around **0.179 m**, and rotational RPE RMSE of **2.025°**—alongside an identical **75.54%** motion-update success rate (the $4.3 \times 10^{-5}\text{ m}$ ATE difference for **Preconditioned PGD** is negligible and within numerical noise, and the remaining 24.46% of frames were benchmarked for solver performance without accumulating their poses).
 
 **Table 5: Trajectory Accuracy and Motion-Update Reliability**
 
@@ -179,7 +179,14 @@ We further integrated these solvers into a monocular visual odometry pipeline, e
 
 Future work will investigate iterative eigensolvers, evaluate performance across a more diverse collection of video sequences, and extend the visual odometry pipeline toward a comprehensive SLAM system incorporating landmark detection and factor graph-based optimization.
 
+---
 
+## Teammate Contributions
+
+- **Ayush Saha** led overall project coordination and report structuring, authoring the Abstract, Introduction, Experimental Setup, and theoretical complexity analysis. He also architected and implemented the monocular 8-Point Algorithm visual odometry pipeline, encompassing MuJoCo Skydio X2 simulation data collection, frame-to-frame keypoint tracking, linear system construction ($Af \approx 0$), relative pose decomposition, and the baseline SVD solver.
+- **Shengjun Sun** contributed to solver development, empirical benchmarking, and comparative performance evaluation across matrix regimes. Specifically, he formulated and implemented the KKT-based minimum eigensolver and Preconditioned Accelerated PGD algorithms, executed and analyzed the synthetic scaling, convergence, objective accuracy, and live-video experiments, and synthesized the resulting solver-selection conclusions.
+
+---
 
 ## References
 
@@ -198,13 +205,6 @@ Future work will investigate iterative eigensolvers, evaluate performance across
 [7] **Tangent-space projection and optimization on the unit sphere:** P.-A. Absil, R. Mahony, and R. Sepulchre, *Optimization Algorithms on Matrix Manifolds*, Princeton University Press, 2008. This provides the geometric framework for constrained search directions and movement on a manifold. [Authors’ book website](https://sites.uclouvain.be/absil/amsbook/).
 
 [8] **Restarting accelerated gradient methods:** B. O’Donoghue and E. Candès, “Adaptive Restart for Accelerated Gradient Schemes,” arXiv:1204.3982, 2012. This provides background on resetting momentum during accelerated optimization. [Paper](https://arxiv.org/abs/1204.3982).
-
----
-
-## Teammate Contributions
-
-- **Ayush Saha** led overall project coordination and report structuring, authoring the Abstract, Introduction, Experimental Setup, and theoretical complexity analysis. He also architected and implemented the monocular 8-Point Algorithm visual odometry pipeline, encompassing MuJoCo Skydio X2 simulation data collection, frame-to-frame keypoint tracking, linear system construction ($Af \approx 0$), relative pose decomposition, and the baseline SVD solver.
-- **Shengjun Sun** contributed to solver development, empirical benchmarking, and comparative performance evaluation across matrix regimes. Specifically, he formulated and implemented the KKT-based minimum eigensolver and Preconditioned Accelerated PGD algorithms, executed and analyzed the synthetic scaling, convergence, objective accuracy, and live-video experiments, and synthesized the resulting solver-selection conclusions.
 
 ---
 

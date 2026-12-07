@@ -1,0 +1,4 @@
+solver,max_absolute_difference_vs_SVD,max_difference_normalized_by_A_Frobenius_squared,source
+KKT,6.821e-13,9.645e-17,PDF p38
+SVD,0,0,PDF p38; reference
+PGD,7.958e-13,9.720e-17,PDF p38

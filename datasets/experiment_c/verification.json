@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "numeric_comparisons": 180,
+  "raw_frame_rows": 18288,
+  "run_rows": 36,
+  "solvers": [
+    "KKT",
+    "SVD",
+    "PGD"
+  ],
+  "measured_runs_per_solver_per_phase": 6,
+  "frames_per_run": 508,
+  "scored_frames_per_run": 507,
+  "recorded_input_hashes_match": true,
+  "status_hashes_recomputed": true,
+  "scope": "Postprocessing existing original C timing/memory logs only; no new performance measurements.",
+  "limitations": [
+    "Original input arrays/recording are not present, so recorded input hashes cannot be recomputed.",
+    "Original trajectory accuracy summary is separate and is not validated by these timing/memory logs."
+  ]
+}

@@ -138,8 +138,9 @@ def plot_dominance(rows: list[dict], out_path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Plot Experiment (a) figures from measured CSV/JSON.")
-    parser.add_argument("--data-dir", type=Path, default=Path("datasets"), help="Directory containing CSV and JSON.")
-    parser.add_argument("--out-dir", type=Path, default=Path("datasets"), help="Directory to write PNG figures.")
+    default_dir = Path(__file__).resolve().parents[2] / "datasets" / "experiment_a"
+    parser.add_argument("--data-dir", type=Path, default=default_dir, help="Directory containing CSV and JSON.")
+    parser.add_argument("--out-dir", type=Path, default=default_dir, help="Directory to write PNG figures.")
     args = parser.parse_args()
 
     rows = load_rows(args.data_dir / "experiment_a_measurements.csv")

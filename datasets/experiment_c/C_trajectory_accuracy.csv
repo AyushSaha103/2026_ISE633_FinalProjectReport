@@ -1,0 +1,4 @@
+solver,ATE_RMSE_m,translation_RPE_RMSE_m,rotation_RPE_RMSE_degrees,reported_success_percent,source
+KKT,4.518007,0.178942,2.025067,75.54,PDF p36
+SVD,4.518007,0.178942,2.025067,75.54,PDF p36
+PGD,4.517964,0.178941,2.025067,75.54,PDF p36

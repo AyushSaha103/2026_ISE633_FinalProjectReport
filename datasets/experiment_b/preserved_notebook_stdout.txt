@@ -1,0 +1,41 @@
+CELL 3
+Numba warm-up complete. Compilation is excluded from measurements.
+Completed through 100 × 9
+Completed through 200 × 9
+Completed through 300 × 9
+Completed through 400 × 9
+Completed through 500 × 9
+Completed through 600 × 9
+Completed through 700 × 9
+Completed through 800 × 9
+Completed through 900 × 9
+Completed through 1000 × 9
+Converged: 993 / 993 sizes
+
+
+CELL 4
+CSV and PNG saved to: /content/pgd_size_benchmark_results
+
+
+CELL 6
+Completed through 100 × 9
+Completed through 200 × 9
+Completed through 300 × 9
+Completed through 400 × 9
+Completed through 500 × 9
+Completed through 600 × 9
+Completed through 700 × 9
+Completed through 800 × 9
+Completed through 900 × 9
+Completed through 1000 × 9
+
+
+CELL 6
+
+Converged: 993 / 993 sizes
+Minimum iterations: 3
+Median iterations:  30.0
+Maximum iterations: 107
+
+Saved: pgd_iterations_vs_matrix_size.csv
+Saved: pgd_iterations_vs_matrix_size.png

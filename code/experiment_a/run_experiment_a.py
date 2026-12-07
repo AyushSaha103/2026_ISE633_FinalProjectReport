@@ -241,7 +241,8 @@ def run_benchmark(output_dir: Path, repeats: int, pgd_iterations: int) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Experiment (a) Rayleigh quotient solver benchmark.")
-    parser.add_argument("--output-dir", type=Path, default=Path("datasets"), help="Directory for output CSV/JSON.")
+    default_out = Path(__file__).resolve().parents[2] / "datasets" / "experiment_a"
+    parser.add_argument("--output-dir", type=Path, default=default_out, help="Directory for output CSV/JSON.")
     parser.add_argument("--repeats", type=int, default=REPEATS, help="Timing repeats per matrix shape.")
     parser.add_argument("--pgd-iterations", type=int, default=PGD_ITERATIONS, help="Fixed PGD iteration count.")
     args = parser.parse_args()
